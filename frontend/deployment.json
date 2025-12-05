@@ -1,0 +1,8 @@
+{
+  "network": "rsktestnet",
+  "chainId": 31,
+  "oracle": "0xe56261666E423EF3efFbBADa832e1aCbb8ed813C",
+  "poipoi": "0xA332658160027D45BEa1A6fED62898445B8c4d3d",
+  "deployer": "0x81B7c5213979586ee6c6fEE399037402C4fB702A",
+  "timestamp": "2025-12-05T21:22:48.088Z"
+}

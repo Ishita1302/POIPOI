@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POIPOI | Commodity-Backed Stablecoin on Rootstock</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">◆</span>
+            <span class="logo-text">POIPOI</span>
+        </div>
+        <nav class="nav">
+            <a href="#about" class="nav-link">About</a>
+            <a href="#features" class="nav-link">Features</a>
+            <a href="#dashboard" class="nav-link">Dashboard</a>
+        </nav>
+        <button id="connectBtn" class="btn btn-connect">
+            <span class="btn-icon">⬡</span>
+            Connect Wallet
+        </button>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-badge">🔶 Live on RSK Testnet • Bitcoin-Secured</div>
+        <h1 class="hero-title">
+            The Future of<br>
+            <span class="gradient-text">Stable Money</span>
+        </h1>
+        <p class="hero-subtitle">
+            POIPOI is a decentralized, commodity-backed stablecoin designed for 
+            near-zero volatility. Pegged to real assets like gold and agriculture.
+        </p>
+        <div class="hero-stats">
+            <div class="stat">
+                <span class="stat-value" id="totalSupply">--</span>
+                <span class="stat-label">Total Supply</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value" id="commodityValue">--</span>
+                <span class="stat-label">Commodity Peg</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value">RSK Testnet</span>
+                <span class="stat-label">Network</span>
+            </div>
+        </div>
+        <div class="hero-cta" style="margin-top: 2rem;">
+            <a href="https://faucet.rsk.co/" target="_blank" class="btn btn-secondary" style="margin-right: 1rem;">
+                Get tRBTC from Faucet
+            </a>
+            <a href="https://explorer.testnet.rsk.co" target="_blank" class="btn btn-secondary">
+                View on Explorer
+            </a>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="dashboard">
+        <h2 class="section-title">Dashboard</h2>
+        
+        <!-- Connection Status -->
+        <div class="connection-status" id="connectionStatus">
+            <div class="status-dot"></div>
+            <span>Not Connected</span>
+        </div>
+
+        <!-- Wallet Info -->
+        <div class="card card-wallet" id="walletCard" style="display: none;">
+            <div class="card-header">
+                <h3>Your Wallet</h3>
+                <span class="network-badge" id="networkBadge">--</span>
+            </div>
+            <div class="wallet-address" id="walletAddress">--</div>
+            <div class="wallet-balances">
+                <div class="balance-item">
+                    <span class="balance-label">RBTC Balance</span>
+                    <span class="balance-value" id="rbtcBalance">--</span>
+                </div>
+                <div class="balance-item">
+                    <span class="balance-label">POI Balance</span>
+                    <span class="balance-value" id="poiBalance">--</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Cards -->
+        <div class="action-grid">
+            <!-- Transfer Card -->
+            <div class="card card-action">
+                <div class="card-icon">↗</div>
+                <h3>Transfer POI</h3>
+                <p>Send POIPOI tokens to another address</p>
+                <div class="input-group">
+                    <input type="text" id="transferTo" placeholder="Recipient Address (0x...)" class="input">
+                </div>
+                <div class="input-group">
+                    <input type="number" id="transferAmount" placeholder="Amount" class="input" step="0.01">
+                </div>
+                <button id="transferBtn" class="btn btn-primary" disabled>Transfer</button>
+            </div>
+
+            <!-- Oracle Card -->
+            <div class="card card-action">
+                <div class="card-icon">◎</div>
+                <h3>Oracle Data</h3>
+                <p>Current commodity value from oracle</p>
+                <div class="oracle-display">
+                    <span class="oracle-value" id="oracleValue">--</span>
+                    <span class="oracle-unit">USD per unit</span>
+                </div>
+                <div class="oracle-freshness" id="oracleFreshness">
+                    <span class="freshness-dot"></span>
+                    <span>Checking...</span>
+                </div>
+                <button id="refreshOracleBtn" class="btn btn-secondary">Refresh Data</button>
+            </div>
+
+            <!-- Mint Card (Owner Only) -->
+            <div class="card card-action card-mint" id="mintCard" style="display: none;">
+                <div class="card-icon">✦</div>
+                <h3>Mint Tokens</h3>
+                <p>Mint new POI tokens (Owner only)</p>
+                <div class="mint-info">
+                    <span>Remaining this year:</span>
+                    <span id="remainingMint">--</span>
+                </div>
+                <div class="input-group">
+                    <input type="number" id="mintAmount" placeholder="Amount to mint" class="input" step="1">
+                </div>
+                <button id="mintBtn" class="btn btn-accent">Mint POI</button>
+            </div>
+
+            <!-- Update Oracle Card (Owner Only) -->
+            <div class="card card-action card-oracle-update" id="oracleUpdateCard" style="display: none;">
+                <div class="card-icon">⟳</div>
+                <h3>Update Oracle</h3>
+                <p>Update commodity value (Oracle owner only)</p>
+                <div class="input-group">
+                    <input type="number" id="newCommodityValue" placeholder="New value (USD)" class="input" step="0.01">
+                </div>
+                <button id="updateOracleBtn" class="btn btn-accent">Update Value</button>
+            </div>
+        </div>
+
+        <!-- Contract Info -->
+        <div class="contract-info">
+            <h3>Contract Addresses</h3>
+            <div class="contract-addresses">
+                <div class="address-item">
+                    <span class="address-label">POIPOI Token:</span>
+                    <code class="address-value" id="poipoiAddress">Not deployed</code>
+                </div>
+                <div class="address-item">
+                    <span class="address-label">Oracle:</span>
+                    <code class="address-value" id="oracleAddress">Not deployed</code>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <h2 class="section-title">Why POIPOI?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">◈</div>
+                <h3>Commodity-Backed</h3>
+                <p>Pegged to real assets like gold and agricultural products, not fiat currencies</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⬡</div>
+                <h3>Bitcoin-Secured</h3>
+                <p>Built on Rootstock, leveraging Bitcoin's unmatched security</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">◎</div>
+                <h3>Decentralized</h3>
+                <p>No central authority, fully transparent and censorship-resistant</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⟡</div>
+                <h3>DeFi Ready</h3>
+                <p>Seamlessly integrates with the Rootstock DeFi ecosystem</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="about-content">
+            <h2>About POIPOI</h2>
+            <p>
+                In a world increasingly characterized by economic uncertainty and volatility, 
+                POIPOI presents a compelling vision for a stablecoin that aligns with the 
+                original ethos of Bitcoin—a currency free from government control and volatility.
+            </p>
+            <p>
+                By grounding the currency in tangible, essential commodities, POIPOI seeks to 
+                provide a stable alternative to fiat currencies that are often subject to 
+                inflation and government control.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <span class="footer-logo">◆ POIPOI</span>
+            <span class="footer-text">Built on Rootstock • Powered by Bitcoin</span>
+        </div>
+    </footer>
+
+    <!-- Toast Notifications -->
+    <div id="toast" class="toast"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.9.0/dist/ethers.umd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
